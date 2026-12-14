@@ -1,0 +1,34 @@
+# ---- Python / Django ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Real settings and the developer database never belong in version control.
+.env
+.env.*
+!.env.example
+db.sqlite3
+db.sqlite3-shm
+db.sqlite3-wal
+backend/media/
+backend/staticfiles/
+
+# ---- Node / Vite ----
+node_modules/
+dist/
+.vite/
+*.local
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- Logs ----
+*.log

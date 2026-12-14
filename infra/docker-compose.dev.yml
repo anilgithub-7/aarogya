@@ -1,0 +1,38 @@
+# Postgres and Redis only, for developing against the real thing.
+#
+#   docker compose -f infra/docker-compose.dev.yml up -d
+#
+# Then in backend/.env:
+#   DATABASE_URL=postgres://aarogya:aarogya@localhost:5432/aarogya
+#   REDIS_URL=redis://localhost:6379/0
+#
+# This is optional. With both of those unset the backend uses a SQLite file and
+# an in-memory channel layer, and everything except the Postgres-only row-lock
+# test works — which is why there is no Docker requirement to get started.
+
+name: aarogya-dev
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: aarogya
+      POSTGRES_USER: aarogya
+      POSTGRES_PASSWORD: aarogya
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata-dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aarogya -d aarogya"]
+      interval: 5s
+      retries: 20
+
+  cache:
+    image: redis:8-alpine
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+volumes:
+  pgdata-dev:

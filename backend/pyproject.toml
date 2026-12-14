@@ -1,0 +1,50 @@
+# Project-level tool configuration.
+#
+# This file exists mainly so the lint gate is reproducible: without a config in
+# the project, ruff falls back to whatever the machine's user-level config says,
+# and the same code then passes on one laptop and fails on another.
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["migrations", "staticfiles", "media"]
+
+[tool.ruff.lint]
+select = [
+    "F",    # pyflakes
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "I",    # import sorting
+    "UP",   # pyupgrade
+    "B",    # bugbear
+    "C4",   # comprehensions
+    "DJ",   # Django-specific checks
+    "SIM",  # simplifications
+    "RUF",  # ruff's own rules
+]
+ignore = [
+    # Django and DRF declare configuration as class-level lists and dicts
+    # (`fields`, `permission_classes`, `filterset_fields`). They are read, never
+    # mutated, and the framework's own API requires this shape.
+    "RUF012",
+    # `models.CharField(null=True)` is flagged by DJ001, but the project uses
+    # blank strings for optional text throughout; nothing here opts into null
+    # text columns, so the rule has nothing to say.
+    "E501",  # line length is the formatter's job, not the linter's
+    # Prose in docstrings, help text and validation messages uses real
+    # typography — en dashes for ranges, × for "times". The ambiguous-character
+    # rules exist to catch homoglyphs smuggled into identifiers, which is a
+    # different problem from punctuation a human typed on purpose.
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Settings modules legitimately re-export and star-import across environments.
+"config/settings/*.py" = ["F403", "F405"]
+# Tests assert on literals and build throwaway loops.
+"tests/*.py" = ["B011", "B023"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config"]

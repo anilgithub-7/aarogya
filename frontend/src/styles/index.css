@@ -1,0 +1,468 @@
+@import 'tailwindcss';
+
+/*
+ * Aarogya design tokens.
+ *
+ * Two themes, each chosen rather than one flipped into the other. Three colour
+ * jobs are kept strictly apart, because mixing them is what makes an interface
+ * ambiguous:
+ *
+ *   accent   violet — chrome only. Buttons, links, focus. Never a data value.
+ *   status   green / amber / coral / red — reserved, always with an icon and a
+ *            word, so colour is never the only carrier of meaning.
+ *   series   blue / orange / aqua / yellow — charts only, in fixed order,
+ *            validated for colour-vision deficiency against both surfaces.
+ *
+ * The accent is violet partly so it cannot be mistaken for any of them: the
+ * series palette holds no magenta, and no status colour is cool.
+ */
+
+@theme {
+  --font-sans:
+    'Inter var', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif;
+  --font-display:
+    'Inter var', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+
+  /* Shadows carry a trace of the accent hue instead of neutral grey, which is
+     what stops a stack of white cards from looking like cut paper. */
+  --shadow-card: 0 1px 2px rgb(26 15 54 / 0.04), 0 1px 3px rgb(26 15 54 / 0.06);
+  --shadow-float: 0 4px 6px -2px rgb(26 15 54 / 0.06), 0 14px 32px -10px rgb(26 15 54 / 0.22);
+  --shadow-accent: 0 1px 2px rgb(74 32 190 / 0.14), 0 10px 24px -10px rgb(74 32 190 / 0.45);
+}
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* surfaces — a cool neutral ramp with a hint of the accent hue in it */
+  --plane: #f4f3fa;
+  --surface: #ffffff;
+  --surface-2: #faf9fe;
+  --surface-3: #f0eef8;
+  --surface-inset: #f5f3fb;
+
+  /* ink */
+  --ink: #15122b;
+  --ink-2: #4c4766;
+  --ink-3: #7d7898;
+  --ink-inverse: #ffffff;
+
+  /* lines */
+  --line: #e7e4f2;
+  --line-strong: #cfcbe2;
+  --ring: #6938ef;
+
+  /* product accent — chrome only, never a data series */
+  --accent: #6938ef;
+  --accent-hover: #5a2bd6;
+  --accent-soft: #f1ebfe;
+  --accent-soft-ink: #4c1d95;
+  --accent-ink: #ffffff;
+
+  /* decorative companion — gradients and glows only. No meaning is attached to
+     it, so nothing is lost when a reader cannot separate it from the accent. */
+  --accent-2: #d61f9c;
+  --accent-2-soft: #fdeaf6;
+
+  /* status — reserved; always shipped with an icon and a label */
+  --good: #0aac23;
+  --good-soft: #e7f8ea;
+  --good-ink: #046b16;
+  --warning: #fbb315;
+  --warning-soft: #fef5e0;
+  --warning-ink: #8a5a00;
+  --serious: #f18a59;
+  --serious-soft: #fdeee6;
+  --serious-ink: #9c4617;
+  --critical: #dc3c3d;
+  --critical-soft: #fdeaea;
+  --critical-ink: #a51f20;
+  --info: #257de0;
+  --info-soft: #e7f1fc;
+  --info-ink: #1757ac;
+
+  /* chart series — validated: adjacent + all-pairs pass, light surface #ffffff */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+
+  /* chart chrome */
+  --grid: #ebe8f4;
+  --axis: #c7c2da;
+  --chart-ink: #4c4766;
+
+  /* Sequential ramp for magnitude: one hue, seq-1 quietest → seq-7 loudest.
+     Re-stepped until the ordinal checks pass — monotone lightness, a visible
+     gap between every adjacent pair, and a pale end that still clears the
+     surface at 2:1. Do not interpolate new steps between these. */
+  --seq-1: #86bafe;
+  --seq-2: #4b9cff;
+  --seq-3: #207ee6;
+  --seq-4: #0463bf;
+  --seq-5: #004993;
+  --seq-6: #003267;
+  --seq-7: #001c41;
+
+  /* Decorative only: the glow behind hero panels and the display board. */
+  --glow-1: rgb(105 56 239 / 0.13);
+  --glow-2: rgb(214 31 156 / 0.07);
+  --grain-opacity: 0.025;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --plane: #08070f;
+  --surface: #11101d;
+  --surface-2: #171626;
+  --surface-3: #201e33;
+  --surface-inset: #0c0b16;
+
+  --ink: #eceaf6;
+  --ink-2: #a9a6c0;
+  --ink-3: #7a7694;
+  --ink-inverse: #0c0b16;
+
+  --line: #262438;
+  --line-strong: #37334f;
+  --ring: #a78bfa;
+
+  --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
+  --accent-soft: #221442;
+  --accent-soft-ink: #d6c6ff;
+  --accent-ink: #1a0f36;
+
+  --accent-2: #f472c8;
+  --accent-2-soft: #2e1130;
+
+  --good: #0aac23;
+  --good-soft: #0d2a12;
+  --good-ink: #6ede7c;
+  --warning: #fbb315;
+  --warning-soft: #2e2208;
+  --warning-ink: #fcd37a;
+  --serious: #f18a59;
+  --serious-soft: #311a10;
+  --serious-ink: #f7b795;
+  --critical: #dc3c3d;
+  --critical-soft: #2f1314;
+  --critical-ink: #f28b8b;
+  --info: #338ced;
+  --info-soft: #0f2238;
+  --info-ink: #8fc2f6;
+
+  /* same four hues, re-stepped for the dark surface (not an inversion) */
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+
+  --grid: #242338;
+  --axis: #3b3855;
+  --chart-ink: #a9a6c0;
+
+  /* Dark mode runs the ramp the other way round: on a dark surface the loudest
+     step is the lightest one. seq-7 is still “most emphasis”, so chart code
+     indexes the ramp identically in both modes. */
+  --seq-1: #004c86;
+  --seq-2: #0763aa;
+  --seq-3: #037bd2;
+  --seq-4: #1694f8;
+  --seq-5: #5faffe;
+  --seq-6: #96c9fd;
+  --seq-7: #c8e1fc;
+
+  --glow-1: rgb(139 92 246 / 0.16);
+  --glow-2: rgb(244 114 200 / 0.09);
+  --grain-opacity: 0.04;
+}
+
+/* Expose the tokens to Tailwind utilities (bg-surface, text-ink-2, …). */
+@theme inline {
+  --color-plane: var(--plane);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-inset: var(--surface-inset);
+
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-inverse: var(--ink-inverse);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-ink: var(--accent-soft-ink);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-2: var(--accent-2);
+  --color-accent-2-soft: var(--accent-2-soft);
+
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-good-ink: var(--good-ink);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-ink: var(--warning-ink);
+  --color-serious: var(--serious);
+  --color-serious-soft: var(--serious-soft);
+  --color-serious-ink: var(--serious-ink);
+  --color-critical: var(--critical);
+  --color-critical-soft: var(--critical-soft);
+  --color-critical-ink: var(--critical-ink);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-ink: var(--info-ink);
+
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--plane);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 650;
+    letter-spacing: -0.018em;
+    line-height: 1.22;
+  }
+
+  /* Token numbers and clock times must not jitter as digits tick over. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--accent-soft-ink);
+  }
+
+  /* Scrollbars that don't shout, in either theme. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border: 3px solid transparent;
+    background-clip: content-box;
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* A card that lifts a little on hover. Only for cards that are themselves a
+     link or a button: a panel that moves under the pointer but does nothing
+     when clicked is a promise the interface does not keep. Static panels get a
+     shadow change instead, which reads as depth rather than as an affordance.
+
+     Do not combine with `.rise`: that animation fills `transform: none`
+     forwards, and an animation beats a hover rule. */
+  .card-lift {
+    transition:
+      transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-float);
+    border-color: var(--line-strong);
+  }
+
+  /* The brand gradient. One definition, so the logo, the hero and the token
+     board cannot drift apart. */
+  .brand-gradient {
+    background-image: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  }
+
+  .brand-text {
+    background-image: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* A gradient on text is decoration; the real colour stays underneath for
+       forced-colours mode, where background-clip is ignored. */
+    -webkit-text-fill-color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    .brand-text {
+      -webkit-text-fill-color: currentColor;
+      color: CanvasText;
+      background-image: none;
+    }
+  }
+
+  /* Two soft lights behind a hero panel. Purely decorative, so it is marked
+     aria-hidden wherever it is used and carries no information. */
+  .aurora {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    /* Fade the whole wash out towards its bottom edge. Without this the box's
+       own edge shows as a hard horizontal line across the page wherever the
+       content is shorter than the aurora. */
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+  }
+  .aurora::before,
+  .aurora::after {
+    content: '';
+    position: absolute;
+    width: 42rem;
+    height: 42rem;
+    border-radius: 999px;
+    filter: blur(90px);
+  }
+  .aurora::before {
+    top: -16rem;
+    right: -10rem;
+    background: var(--glow-1);
+  }
+  .aurora::after {
+    bottom: -20rem;
+    left: -12rem;
+    background: var(--glow-2);
+  }
+
+  /* A barely-there grain, which keeps a large flat panel from banding. */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* The live indicator. Pulses only when motion is welcome. */
+  .pulse-dot {
+    position: relative;
+  }
+  .pulse-dot::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 999px;
+    border: 2px solid currentColor;
+    opacity: 0;
+    animation: pulse-ring 2s ease-out infinite;
+  }
+
+  @keyframes pulse-ring {
+    0% { transform: scale(0.7); opacity: 0.6; }
+    70% { transform: scale(1.5); opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  /* The token being called. A slow breath, not a flash — it sits on a screen in
+     a waiting room all day and must not become something to flinch from. */
+  .breathe {
+    animation: breathe 2.6s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { box-shadow: 0 0 0 0 var(--glow-1); }
+    50% { box-shadow: 0 0 0 14px rgb(105 56 239 / 0); }
+  }
+
+  .rise {
+    animation: rise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Staggered entrance for a list, so a board does not snap into place. */
+  .rise-1 { animation-delay: 40ms; }
+  .rise-2 { animation-delay: 80ms; }
+  .rise-3 { animation-delay: 120ms; }
+  .rise-4 { animation-delay: 160ms; }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--surface-3) 0%,
+      var(--surface-2) 40%,
+      var(--surface-3) 80%
+    );
+    background-size: 300% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 150% 0; }
+    100% { background-position: -150% 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-dot::after,
+    .breathe,
+    .rise,
+    .shimmer,
+    .card-lift {
+      animation: none !important;
+      transition: none !important;
+    }
+    .card-lift:hover {
+      transform: none;
+    }
+  }
+}
